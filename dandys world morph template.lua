@@ -1,6 +1,7 @@
 -------------------------------------------------------------------------------------------------------------------------------
 
 -- hello from unable
+local args = ... or {}
 local cloneref = cloneref or function(...) return ... end
 
 -------------------------------------------------------------------------------------------------------------------------------
@@ -21,9 +22,9 @@ local repository = "https://raw.githubusercontent.com/did-i-leave-the-oven-on/Da
 
 -------------------------------------------------------------------------------------------------------------------------------
 
-local morphtype = (getgenv.morphtype or "toons"):lower()
-local toonortwisted = (getgenv.toonortwisted or "dioda"):lower()
-local skin = (getgenv.targetskin or "default"):lower()
+local morphtype = (args.morphType or "toons"):lower()
+local toonortwisted = (args.toonOrTwisted or "dioda"):lower()
+local skin = (args.targetSkin or "default"):lower()
 
 -------------------------------------------------------------------------------------------------------------------------------
 
