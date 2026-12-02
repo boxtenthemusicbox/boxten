@@ -14,6 +14,21 @@ local services = setmetatable({}, {
 
 local players = services.Players
 local replicatedstorage = services.ReplicatedStorage
+local contentprovider = services.ContentProvider
+
+local start = os.clock()
+local loaded = false
+
+task.spawn(function()
+	pcall(function()
+		contentprovider:PreloadAsync({"rbxassetid://93743809264821"})
+	end)
+	loaded = true
+end)
+
+while not loaded and (os.clock() - start) < 5 do
+	task.wait()
+end
 
 local function showadminpanel(state)
 	local panel = replicatedstorage:FindFirstChild("Admin"):FindFirstChild("DevFrame3")
@@ -67,7 +82,7 @@ sgui.ClipToDeviceSafeArea = false
 
 local frame = Instance.new("Frame")
 frame.Parent = sgui
-frame.ZIndex = 2147483646
+frame.ZIndex = 2147483630
 frame.BackgroundColor3 = Color3.new(0, 0, 0)
 frame.BorderSizePixel = 0
 frame.AnchorPoint = Vector2.new(0.5, 0.5)
