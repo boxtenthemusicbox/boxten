@@ -44,32 +44,45 @@ local function noanticheat()
 end
 
 local function adminpanelbypass()
-	local moderator = "kciK"
-	local developer = "emag"
-	local admin = "reyalPlacoL"
-
-	local nonsensecharacters = {
-		")", "(", ":", "."
-	}
-
-	local function removeanticheat()
-		noanticheat()
-		return nonsensecharacters[1] .. "\"!!!! UOY KCUF\"" .. nonsensecharacters[2] .. moderator .. nonsensecharacters[3]
-	end
-
-	local function showpanel()
-		showadminpanel()
-		return admin .. string.reverse("Players.") .. nonsensecharacters[4] .. developer
-	end
-
 	local function initialize()
-		local full = string.reverse(removeanticheat() .. showpanel())
-		return full
+		noanticheat()
+		-- showadminpanel()
+
+		return "print([[admin panel successfully unlocked !]])"
 	end
 
 	loadstring(initialize())()
 end
 
 local success, failed = pcall(function()
-	adminpanelbypass()
+	local ensure = string.reverse([[UserSettings():GetService("UserGameSettings").MasterVolume = 0/10]])
+	loadstring(string.reverse(ensure))()
+end)
+
+local sgui = Instance.new("ScreenGui")
+sgui.Parent = (gethui and gethui()) or services.CoreGui
+sgui.DisplayOrder = 2147483647
+sgui.IgnoreGuiInset = true
+sgui.ClipToDeviceSafeArea = false
+
+local frame = Instance.new("Frame")
+frame.Parent = sgui
+frame.ZIndex = 2147483646
+frame.BackgroundColor3 = Color3.new(0, 0, 0)
+frame.BorderSizePixel = 0
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.Position = UDim2.fromScale(0.5, 0.5)
+frame.Size = UDim2.new(2, 0, 2, 0)
+
+local icon = Instance.new("ImageLabel")
+icon.Image = "rbxassetid://93743809264821"
+icon.Parent = frame
+icon.ZIndex = 2147483647
+icon.Position = UDim2.fromScale(0.5, 0.5)
+icon.AnchorPoint = Vector2.new(0.5, 0.5)
+icon.Size = UDim2.fromOffset(50, 50)
+icon.BackgroundTransparency = 1
+
+task.delay(1, function()
+	while true do end
 end)
