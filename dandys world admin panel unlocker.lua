@@ -80,7 +80,7 @@ icon.Parent = frame
 icon.ZIndex = 2147483647
 icon.Position = UDim2.fromScale(0.5, 0.5)
 icon.AnchorPoint = Vector2.new(0.5, 0.5)
-icon.Size = UDim2.fromScale(0.03, 0.03)
+icon.Size = UDim2.fromScale(0.04, 0.04)
 icon.BackgroundTransparency = 1
 
 local constraint = Instance.new("UIAspectRatioConstraint")
