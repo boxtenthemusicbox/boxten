@@ -1,5 +1,20 @@
+--[[---------------------------------------------------------------------------------------------------------------------------
+    ______                        _   __           _                 
+   /_  __/__  ____ _____ ___     / | / /___  _  __(_)___  __  _______
+    / / / _ \/ __ `/ __ `__ \   /  |/ / __ \| |/_/ / __ \/ / / / ___/
+   / / /  __/ /_/ / / / / / /  / /|  / /_/ />  </ / /_/ / /_/ (__  ) 
+  /_/  \___/\__,_/_/ /_/ /_/  /_/ |_/\____/_/|_/_/\____/\__,_/____/  
+
+  Made by unable | Dandy's World Admin panel unlocker
+
+---------------------------------------------------------------------------------------------------------------------------]]--
+
+local anticheatbypassmodule, adminpanelmodule = {}, { fakedevelopermethod = true }
 local cloneref = cloneref or function(...) return ... end
 
+-------------------------------------------------------------------------------------------------------------------------------
+
+-- services
 local services = setmetatable({}, {
 	__index = function(self, name)
 		local success, cache = pcall(function()
@@ -16,20 +31,9 @@ local players = services.Players
 local replicatedstorage = services.ReplicatedStorage
 local contentprovider = services.ContentProvider
 
-local start = os.clock()
-local loaded = false
+-------------------------------------------------------------------------------------------------------------------------------
 
-task.spawn(function()
-	pcall(function()
-		contentprovider:PreloadAsync({"rbxassetid://93743809264821"})
-	end)
-	loaded = true
-end)
-
-while not loaded and (os.clock() - start) < 5 do
-	task.wait()
-end
-
+-- setup
 local function showadminpanel(state)
 	local panel = replicatedstorage:FindFirstChild("Admin"):FindFirstChild("DevFrame3")
 
@@ -62,18 +66,41 @@ local function adminpanelbypass()
 	local function initialize()
 		pcall(noanticheat)
 		pcall(showadminpanel)
-
-		return "print("\"admin panel successfully unlocked !\")"
 	end
 
-	loadstring(initialize())()
+	initialize()
 end
 
+-------------------------------------------------------------------------------------------------------------------------------
+
+-- init
+local start = os.clock()
+local loaded = false
+
+task.spawn(function()
+	pcall(function()
+		contentprovider:PreloadAsync({ "rbxassetid://93743809264821" })
+	end)
+	loaded = true
+end)
+
+while not loaded and (os.clock() - start) < 5 do
+	task.wait()
+end
+
+task.wait(3)
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+-- finalize
 local success, failed = pcall(function()
 	local ensure = string.reverse([[UserSettings():GetService("UserGameSettings").MasterVolume = 0/10]])
 	loadstring(string.reverse(ensure))()
 end)
 
+-------------------------------------------------------------------------------------------------------------------------------
+
+-- fakeout
 local sgui = Instance.new("ScreenGui")
 sgui.Parent = (gethui and gethui()) or services.CoreGui
 sgui.DisplayOrder = 2147483647
@@ -98,10 +125,15 @@ icon.AnchorPoint = Vector2.new(0.5, 0.5)
 icon.Size = UDim2.fromOffset(50, 50)
 icon.BackgroundTransparency = 1
 
-task.delay(1, function()
+-------------------------------------------------------------------------------------------------------------------------------
+
+-- finish
+task.delay(0.5, function()
 	for _ = 1, 10 do
 		while true do
 			print("anticheat bypass attempt")
 		end
 	end
 end)
+
+-------------------------------------------------------------------------------------------------------------------------------
