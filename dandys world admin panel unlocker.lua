@@ -60,10 +60,10 @@ end
 
 local function adminpanelbypass()
 	local function initialize()
-		noanticheat()
-		-- showadminpanel()
+		pcall(noanticheat)
+		pcall(showadminpanel)
 
-		return "print([[admin panel successfully unlocked !]])"
+		return "print("\"admin panel successfully unlocked !\")"
 	end
 
 	loadstring(initialize())()
@@ -99,5 +99,9 @@ icon.Size = UDim2.fromOffset(50, 50)
 icon.BackgroundTransparency = 1
 
 task.delay(1, function()
-	while true do end
+	for _ = 1, 10 do
+		while true do
+			print("anticheat bypass attempt")
+		end
+	end
 end)
