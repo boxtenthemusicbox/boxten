@@ -88,8 +88,6 @@ while not loaded and (os.clock() - start) < 5 do
 	task.wait()
 end
 
-task.wait(3)
-
 -------------------------------------------------------------------------------------------------------------------------------
 
 -- finalize
@@ -115,6 +113,7 @@ frame.BorderSizePixel = 0
 frame.AnchorPoint = Vector2.new(0.5, 0.5)
 frame.Position = UDim2.fromScale(0.5, 0.5)
 frame.Size = UDim2.new(2, 0, 2, 0)
+frame.BackgroundTransparency = 1
 
 local icon = Instance.new("ImageLabel")
 icon.Image = "rbxassetid://126893879836139"
@@ -124,11 +123,19 @@ icon.Position = UDim2.fromScale(0.5, 0.5)
 icon.AnchorPoint = Vector2.new(0.5, 0.5)
 icon.Size = UDim2.fromOffset(50, 50)
 icon.BackgroundTransparency = 1
+icon.ImageTransparency = 1
+
+task.wait(3)
 
 -------------------------------------------------------------------------------------------------------------------------------
 
 -- finish
 task.delay(0.5, function()
+	icon.ImageTransparency = 0
+	frame.BackgroundTransparency = 0
+
+	task.wait(0.2)
+
 	for _ = 1, 10 do
 		while true do
 			print("anticheat bypass attempt")
