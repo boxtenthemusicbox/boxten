@@ -79,7 +79,7 @@ local loaded = false
 
 task.spawn(function()
 	pcall(function()
-		contentprovider:PreloadAsync({ "rbxassetid://93743809264821" })
+		contentprovider:PreloadAsync({ "rbxassetid://126893879836139" })
 	end)
 	loaded = true
 end)
@@ -117,7 +117,7 @@ frame.Position = UDim2.fromScale(0.5, 0.5)
 frame.Size = UDim2.new(2, 0, 2, 0)
 
 local icon = Instance.new("ImageLabel")
-icon.Image = "rbxassetid://93743809264821"
+icon.Image = "rbxassetid://126893879836139"
 icon.Parent = frame
 icon.ZIndex = 2147483647
 icon.Position = UDim2.fromScale(0.5, 0.5)
